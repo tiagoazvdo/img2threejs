@@ -1,0 +1,10 @@
+{
+  "sourceImage": "playground/public/references/construction-worker-front.png",
+  "detailInventory": {
+    "scanMethod": "grid-4x4 plus four admitted turnaround crops",
+    "targetMinDetails": 10,
+    "detailsSource": "playground/artifacts/construction-worker/assessment.json#/preSpecAssessment/detailInventory/details",
+    "detailsCount": 14,
+    "status": "mapped-to-planned-components-and-materials"
+  }
+}
