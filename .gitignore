@@ -17,3 +17,8 @@ docs/PLAN_*.md
 
 # OMC planning/team state — local orchestration artifacts, never part of a release
 .omc/
+# Playground
+playground/node_modules/
+playground/dist/
+playground/*.tsbuildinfo
+playground/node_modules/.tmp/

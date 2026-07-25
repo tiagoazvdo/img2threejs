@@ -1,0 +1,14 @@
+[
+  {
+    "id": "anatomy-proportion",
+    "score": 0.88,
+    "visible": true,
+    "notes": "Head count, shoulder width, waist, hip placement, stance, and boot scale now align with the admitted front reference; remaining facial and hand forms are intentionally simplified for the procedural low-poly runtime."
+  },
+  {
+    "id": "pose-silhouette",
+    "score": 0.85,
+    "visible": true,
+    "notes": "The deterministic front-view silhouette gate passes at 0.8668 IoU, and all limb chains remain continuous under idle, walk, and wave deformation."
+  }
+]

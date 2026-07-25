@@ -1,0 +1,379 @@
+{
+  "targetName": "Construction Worker Avatar",
+  "sourceImage": "playground/public/references/construction-worker-front.png",
+  "referenceViews": [
+    "playground/public/references/construction-worker-front.png",
+    "playground/public/references/construction-worker-left.png",
+    "playground/public/references/construction-worker-back.png",
+    "playground/public/references/construction-worker-right.png"
+  ],
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "stylized low-poly construction worker",
+      "primaryDomain": "character",
+      "formLanguage": [
+        "character-like",
+        "organic",
+        "fabric-like",
+        "faceted low-poly"
+      ],
+      "structureKind": [
+        "articulated assembly",
+        "layered conforming clothing",
+        "compound humanoid"
+      ],
+      "motionPotential": [
+        "whole-character transform",
+        "articulated",
+        "bendable limbs",
+        "detachable accessories"
+      ],
+      "materialFamilies": [
+        "skin-like",
+        "cloth",
+        "plastic",
+        "rubber",
+        "hair"
+      ],
+      "notes": "Four-view turnaround of one stylized worker. The target is a game-ready low-poly approximation, not photoreal likeness."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 3,
+        "hierarchyDepth": 3,
+        "repetitionDensity": 2,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 3
+      },
+      "estimatedCounts": {
+        "macroComponents": 9,
+        "mesoComponents": 30,
+        "microFeatureGroups": 15,
+        "materialLayers": 11,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "Full-body humanoid requires independent head, torso, pelvis, paired limb chains, hands, and feet.",
+        "The hard hat, ponytail, shirt, reflective vest, belt, cargo trousers, and boots create a layered hierarchy.",
+        "Animation readiness requires stable joint pivots and sockets even though the source pose is neutral.",
+        "The four orthographic-like views reduce hidden-side uncertainty and support the back silhouette."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "The silhouette is readable, but recognizability depends on a deep articulated hierarchy, outfit layers, face placement, helmet structure, and repeated trim details."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-4x4 plus four admitted turnaround crops",
+      "targetMinDetails": 10,
+      "details": [
+        {
+          "id": "helmet-rib-detail",
+          "kind": "ridge",
+          "description": "Five low-poly raised ribs run crown-to-brim on the yellow hard-hat shell.",
+          "region": {"x": 0.31, "y": 0.03, "width": 0.38, "height": 0.1, "units": "normalized"},
+          "scale": "meso",
+          "affects": "hard-hat silhouette and highlight breaks",
+          "mapsTo": {"type": "component.localFeatures", "ref": "helmet-ribs"},
+          "evidenceRef": "front:helmet-crown",
+          "confidence": 0.95
+        },
+        {
+          "id": "helmet-brim-detail",
+          "kind": "bevel",
+          "description": "Wide flattened brim projects around the helmet and catches a hard rim highlight.",
+          "region": {"x": 0.26, "y": 0.09, "width": 0.48, "height": 0.035, "units": "normalized"},
+          "scale": "meso",
+          "affects": "hard-hat silhouette",
+          "mapsTo": {"type": "component.localFeatures", "ref": "helmet-brim-bevel"},
+          "evidenceRef": "front:helmet-brim",
+          "confidence": 0.98
+        },
+        {
+          "id": "vest-vertical-detail",
+          "kind": "linework",
+          "description": "Two gray reflective vertical strips border the fluorescent vest front.",
+          "region": {"x": 0.3, "y": 0.2, "width": 0.4, "height": 0.2, "units": "normalized"},
+          "scale": "meso",
+          "affects": "vest albedo",
+          "mapsTo": {"type": "material.localOverrides", "ref": "vest-reflective-vertical"},
+          "evidenceRef": "front:vest-vertical-strips",
+          "confidence": 0.98
+        },
+        {
+          "id": "vest-waist-detail",
+          "kind": "linework",
+          "description": "A gray reflective band wraps continuously around the waist.",
+          "region": {"x": 0.27, "y": 0.34, "width": 0.46, "height": 0.04, "units": "normalized"},
+          "scale": "meso",
+          "affects": "vest albedo and rear continuity",
+          "mapsTo": {"type": "material.localOverrides", "ref": "vest-reflective-waist"},
+          "evidenceRef": "front-back:vest-waist-band",
+          "confidence": 0.99
+        },
+        {
+          "id": "vest-opening-detail",
+          "kind": "seam",
+          "description": "The vest is split down the front with two hanging panels and a small lower gap.",
+          "region": {"x": 0.48, "y": 0.2, "width": 0.04, "height": 0.2, "units": "normalized"},
+          "scale": "meso",
+          "affects": "negative space and front silhouette",
+          "mapsTo": {"type": "component.localFeatures", "ref": "vest-front-opening"},
+          "evidenceRef": "front:vest-center",
+          "confidence": 0.96
+        },
+        {
+          "id": "shirt-collar-detail",
+          "kind": "seam",
+          "description": "Pointed shirt collar folds over the vest neckline.",
+          "region": {"x": 0.39, "y": 0.17, "width": 0.22, "height": 0.07, "units": "normalized"},
+          "scale": "micro",
+          "affects": "shirt neckline geometry",
+          "mapsTo": {"type": "component.localFeatures", "ref": "shirt-collar-seam"},
+          "evidenceRef": "front:shirt-collar",
+          "confidence": 0.93
+        },
+        {
+          "id": "shirt-button-detail",
+          "kind": "fastener",
+          "description": "Small shirt buttons repeat down the exposed center placket.",
+          "region": {"x": 0.49, "y": 0.22, "width": 0.025, "height": 0.17, "units": "normalized"},
+          "scale": "micro",
+          "affects": "shirt placket relief",
+          "mapsTo": {"type": "component.localFeatures", "ref": "shirt-buttons"},
+          "evidenceRef": "front:shirt-placket",
+          "confidence": 0.82
+        },
+        {
+          "id": "sleeve-cuff-detail",
+          "kind": "ridge",
+          "description": "Rolled sleeve cuffs form thick folded bands just below each elbow.",
+          "region": {"x": 0.12, "y": 0.31, "width": 0.76, "height": 0.08, "units": "normalized"},
+          "scale": "meso",
+          "affects": "arm silhouette",
+          "mapsTo": {"type": "component.localFeatures", "ref": "sleeve-cuff-fold"},
+          "evidenceRef": "front:sleeve-cuffs",
+          "confidence": 0.97
+        },
+        {
+          "id": "belt-buckle-detail",
+          "kind": "gloss",
+          "description": "Rectangular silver buckle with a dark center sits at the waist.",
+          "region": {"x": 0.45, "y": 0.41, "width": 0.1, "height": 0.04, "units": "normalized"},
+          "scale": "micro",
+          "affects": "belt material response",
+          "mapsTo": {"type": "material.localOverrides", "ref": "buckle-polished-edge"},
+          "evidenceRef": "front:belt-buckle",
+          "confidence": 0.99
+        },
+        {
+          "id": "cargo-pocket-detail",
+          "kind": "seam",
+          "description": "Large rectangular flap pockets sit on the outer thighs.",
+          "region": {"x": 0.24, "y": 0.52, "width": 0.52, "height": 0.12, "units": "normalized"},
+          "scale": "meso",
+          "affects": "trouser silhouette",
+          "mapsTo": {"type": "component.localFeatures", "ref": "cargo-pocket-flap"},
+          "evidenceRef": "front-side:thigh-pockets",
+          "confidence": 0.96
+        },
+        {
+          "id": "boot-lace-detail",
+          "kind": "linework",
+          "description": "Dark criss-cross laces repeat over each tan boot tongue.",
+          "region": {"x": 0.23, "y": 0.82, "width": 0.54, "height": 0.11, "units": "normalized"},
+          "scale": "micro",
+          "affects": "boot upper detail",
+          "mapsTo": {"type": "component.localFeatures", "ref": "boot-laces"},
+          "evidenceRef": "front:boot-laces",
+          "confidence": 0.98
+        },
+        {
+          "id": "boot-sole-detail",
+          "kind": "ridge",
+          "description": "Dark thick soles project beyond the tan boot uppers and include a defined heel.",
+          "region": {"x": 0.19, "y": 0.91, "width": 0.62, "height": 0.07, "units": "normalized"},
+          "scale": "meso",
+          "affects": "foot silhouette and contact shadow",
+          "mapsTo": {"type": "component.localFeatures", "ref": "boot-sole-ridge"},
+          "evidenceRef": "front-side:boot-soles",
+          "confidence": 0.99
+        },
+        {
+          "id": "ponytail-detail",
+          "kind": "ridge",
+          "description": "Faceted ponytail is divided into three tapered clumps and hangs behind the right shoulder line.",
+          "region": {"x": 0.48, "y": 0.11, "width": 0.16, "height": 0.18, "units": "normalized"},
+          "scale": "meso",
+          "affects": "rear and profile silhouette",
+          "mapsTo": {"type": "component.localFeatures", "ref": "ponytail-clumps"},
+          "evidenceRef": "back-side:ponytail",
+          "confidence": 0.98
+        },
+        {
+          "id": "eye-catchlight-detail",
+          "kind": "gloss",
+          "description": "Both dark eyes carry a small upper catchlight beneath arched brows.",
+          "region": {"x": 0.4, "y": 0.115, "width": 0.2, "height": 0.04, "units": "normalized"},
+          "scale": "micro",
+          "affects": "eye surface response",
+          "mapsTo": {"type": "material.localOverrides", "ref": "eye-catchlight"},
+          "evidenceRef": "front:eyes",
+          "confidence": 0.93
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": true,
+      "styleHeads": 6.5,
+      "proportions": {
+        "headUnit": 0.154,
+        "torso": 3.05,
+        "legs": 3.45,
+        "shoulderWidth": 1.72,
+        "hipWidth": 1.38
+      },
+      "pose": {
+        "type": "neutral relaxed A-pose",
+        "jointAngles": {
+          "neck": [0, 0, 0],
+          "leftShoulder": [0, 0, -9],
+          "rightShoulder": [0, 0, 9],
+          "leftElbow": [2, 0, 1],
+          "rightElbow": [2, 0, -1],
+          "leftWrist": [0, 0, 0],
+          "rightWrist": [0, 0, 0],
+          "leftHip": [0, 0, -2],
+          "rightHip": [0, 0, 2],
+          "leftKnee": [1, 0, 0],
+          "rightKnee": [1, 0, 0],
+          "leftAnkle": [0, -2, 0],
+          "rightAnkle": [0, 2, 0]
+        }
+      },
+      "faceLandmarks": {
+        "hairline": 0.18,
+        "eyeLine": 0.47,
+        "eyeSpacing": 0.25,
+        "noseBase": 0.64,
+        "mouthLine": 0.76,
+        "earTop": 0.43,
+        "earBottom": 0.67
+      },
+      "features": [
+        "soft tapered jaw",
+        "arched dark brows",
+        "almond brown eyes",
+        "small straight nose",
+        "neutral closed lips",
+        "low ponytail with side locks"
+      ],
+      "confidence": 0.92,
+      "note": "Measured from the isolated front crop and checked against both profiles; helmet height is excluded from the facial head unit."
+    },
+    "sourceImage": "playground/public/references/construction-worker-front.png"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The playground render reads immediately as the same stylized female construction worker from front, side, back, and three-quarter views.",
+      "The model preserves the roughly 6.5-head silhouette, neutral A-pose, low-poly faceting, hard hat, ponytail, reflective vest, cargo trousers, and work boots.",
+      "All major limb segments have stable joint pivots and are exposed through sculptRuntime for animation."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 9,
+      "mesoComponents": 24,
+      "microFeatureGroups": 10,
+      "materialLayers": 9,
+      "repetitionSystems": 3,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "anatomy-proportion",
+        "name": "Head-unit proportions and relaxed A-pose",
+        "required": true,
+        "qualityCriteria": [
+          "Overall height is about 6.5 heads excluding the helmet.",
+          "Shoulders, waist, hips, hands, knees, and boots align with the turnaround."
+        ],
+        "evidenceRefs": ["front:full-body", "side:full-body", "back:full-body"],
+        "failureModes": ["oversized head", "short legs", "arms not reaching mid-thigh", "feet too small"]
+      },
+      {
+        "id": "face-hair-helmet",
+        "name": "Face, ponytail, and hard-hat system",
+        "required": true,
+        "qualityCriteria": [
+          "Facial landmarks match the stylized front view.",
+          "Hard-hat brim and crown ribs remain readable from profile.",
+          "Ponytail forms a layered tapered rear silhouette."
+        ],
+        "evidenceRefs": ["front:head", "left:head", "back:head"],
+        "failureModes": ["helmet reads as a simple sphere", "facial features float", "ponytail is missing or cylindrical"]
+      },
+      {
+        "id": "outfit-and-palette",
+        "name": "Shirt, reflective vest, belt, cargo trousers, and boots",
+        "required": true,
+        "qualityCriteria": [
+          "Fluorescent yellow-green vest uses continuous gray vertical and waist strips.",
+          "White rolled sleeves, charcoal cargo trousers, black belt, and tan boots match the observed color zones."
+        ],
+        "evidenceRefs": ["front:outfit", "back:outfit", "side:outfit"],
+        "failureModes": ["vest becomes a solid torso block", "reflective bands are missing", "cargo pockets or boot soles are absent"]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Animation-ready limb and accessory attachments",
+        "required": true,
+        "qualityCriteria": [
+          "Shoulder, elbow, wrist, hip, knee, ankle, neck, and ponytail pivots sit at their anatomical roots.",
+          "Every connected segment overlaps slightly with its parent and shows no air gaps through the full idle cycle."
+        ],
+        "evidenceRefs": ["front:full-body", "side:full-body"],
+        "failureModes": ["floating joints", "limbs rotate from their centers", "helmet or hair separates during animation"]
+      },
+      {
+        "id": "low-poly-material-response",
+        "name": "Faceted low-poly form and material response",
+        "required": true,
+        "qualityCriteria": [
+          "Low segment counts create intentional polygon planes without collapsing the silhouette.",
+          "Cloth remains matte, helmet plastic catches broader highlights, eyes and buckle carry localized gloss."
+        ],
+        "evidenceRefs": ["front:full-body", "grazing:three-quarter"],
+        "failureModes": ["all surfaces read as identical plastic", "excessively smooth primitives", "flat unlit colors"]
+      }
+    ],
+    "visualDeltaChecks": [
+      "front silhouette and 6.5-head proportion delta",
+      "profile depth at face, chest, hips, ponytail, and boots",
+      "back continuity of the vest waist band and ponytail placement",
+      "joint attachment gaps during idle animation",
+      "helmet rib, vest trim, cargo pocket, belt buckle, boot lace, and sole detail visibility"
+    ],
+    "antiShallowSpecRules": [
+      "Do not merge the articulated limb chains into the torso.",
+      "Do not represent the vest as only a torso color; it needs separate front/back shells and reflective trim.",
+      "Do not represent the helmet as a sphere without a projected brim and ribs.",
+      "Do not place limb geometry without named root pivots and socket metadata.",
+      "Do not claim likeness beyond the stylized low-poly target."
+    ]
+  },
+  "authoringInstruction": "Assessment completed from the admitted four-view turnaround. Generate a character spec, then replace the generic bust with the observed full-body construction-worker hierarchy."
+}

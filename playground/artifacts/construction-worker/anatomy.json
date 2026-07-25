@@ -1,0 +1,46 @@
+{
+  "sourceImage": "playground/public/references/construction-worker-front.png",
+  "overlayImage": "playground/artifacts/construction-worker/landmarks-overlay.png",
+  "anatomy": {
+    "styleHeads": 6.5,
+    "proportions": {
+      "headUnit": 0.154,
+      "torso": 3.05,
+      "legs": 3.45,
+      "shoulderWidth": 1.72,
+      "hipWidth": 1.38
+    },
+    "pose": {
+      "type": "neutral relaxed A-pose",
+      "jointAngles": {
+        "neck": [0, 0, 0],
+        "leftShoulder": [0, 0, -9],
+        "rightShoulder": [0, 0, 9],
+        "leftElbow": [2, 0, 1],
+        "rightElbow": [2, 0, -1],
+        "leftHip": [0, 0, -2],
+        "rightHip": [0, 0, 2],
+        "leftKnee": [1, 0, 0],
+        "rightKnee": [1, 0, 0]
+      }
+    },
+    "faceLandmarks": {
+      "hairline": 0.18,
+      "eyeLine": 0.47,
+      "eyeSpacing": 0.25,
+      "noseBase": 0.64,
+      "mouthLine": 0.76,
+      "earTop": 0.43,
+      "earBottom": 0.67
+    },
+    "features": [
+      "soft tapered jaw",
+      "arched dark brows",
+      "almond brown eyes",
+      "small straight nose",
+      "neutral closed lips",
+      "low ponytail with side locks"
+    ],
+    "confidence": 0.92
+  }
+}
